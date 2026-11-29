@@ -1,9 +1,8 @@
 # PAK 解包工具（PUBG Mobile 系 UE4 mini pak / v14）
 
-针对 `AOS_Beta4.7.0 … shell.signed.apk` 中 `lib/arm64-v8a/libUE4.so` 的 pak 加载逻辑编写的解包工具。
-Python + Tkinter 图形界面，带命令行模式。
+针对 `AOS_Beta4.7.0 … shell.signed.apk` 中 `lib/arm64-v8a/libUE4.so` 的 pak 加载逻辑编写的解包工具
 
-已用工作目录下的 5 个 pak 实测：
+已用工作目录下的5个pak实测：
 
 | 文件 | 条目数 | 索引 SHA1 | 结果 |
 |---|---|---|---|
@@ -19,7 +18,7 @@ Python + Tkinter 图形界面，带命令行模式。
 pip install -r requirements.txt
 ```
 
-需要 Python 3.10+（Windows 自带 Tkinter）。
+需要 Python 3.10+（Windows 自带 Tkinter）
 
 ## 使用
 
@@ -28,6 +27,7 @@ pip install -r requirements.txt
 ```bash
 python pak_unpacker.py
 ```
+windows用户可以直接双击
 
 1. `打开 PAK…` 选择 `.pak` 文件；
 2. 过滤框支持普通子串，也支持通配符 `*`、`?`（多个条件用空格或 `;` 分隔），例如 `*.json`、`Engine/Config/*.ini`、`*Grass*.uexp`；点击表头可按路径/大小/压缩/加密排序；
@@ -67,7 +67,7 @@ python pak_unpacker.py --cli mini_obb.pak Unpacked --filter "Engine/Config/*.ini
      `SHA1(小写文件名去扩展名 + 20 字节盐 + 十进制 flag)[:16]`；
    - 解出后按 zlib / zstd 解压。
 
-> 注：`libUE4.so` 里这套实现与公开的 PUBG pak 工具同源，但本作更新了 magic、版本号、
+> 注：`libUE4.so` 里这套实现与公开的 PUBGM 的相关pak解包工具同源，但本作更新了 magic、版本号、
 > 块加密标志与盐表；工具中的盐表来自对样本的实测与公开实现对照。
 
 ## 已知限制
